@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="R3BEL - Premium Face Caps. Street luxury redefined.">
+    <title>R3BEL | Premium Face Caps</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">R3BEL</div>
+            <ul class="nav-links">
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#drops">Drops</a></li>
+            </ul>
+            <div class="cart-icon" id="cart-icon">🛒 <span id="cart-count">0</span></div>
+            <button class="mobile-menu">☰</button>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>DEFY THE NORM</h1>
+            <p>Premium streetwear face caps crafted for those who refuse to blend in.</p>
+            <a href="#shop" class="btn primary">Shop The Collection</a>
+        </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="shop">
+        <h2>Latest Drops</h2>
+        <div class="products" id="products"></div>
+    </section>
+
+    <!-- MINI CART -->
+    <div id="mini-cart" class="mini-cart">
+        <h3>Your Cart</h3>
+        <div id="cart-items"></div>
+        <p><strong>Total: ₦<span id="cart-total">0</span></strong></p>
+        <button onclick="payWithPaystack()" class="btn primary" style="width:100%; margin-top:15px;">Pay with Paystack</button>
+    </div>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
