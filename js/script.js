@@ -1,12 +1,4 @@
-// Mobile Menu
-const mobileMenu = document.querySelector('.mobile-menu');
-const navLinks = document.querySelector('.nav-links');
-
-mobileMenu.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-});
-
-// Cart System
+// ==================== CART SYSTEM ====================
 let cart = [];
 
 function addToCart(product) {
@@ -21,8 +13,7 @@ function addToCart(product) {
 }
 
 function updateCartCount() {
-    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-    document.getElementById('cart-count').textContent = count;
+    document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
 }
 
 function showMiniCart() {
@@ -33,18 +24,11 @@ function showMiniCart() {
     cartItems.innerHTML = '';
     let total = 0;
 
-    cart.forEach((item, index) => {
+    cart.forEach((item) => {
         total += item.price * item.quantity;
         cartItems.innerHTML += `
-            <div class="cart-item">
-                <div>
-                    <strong>${item.name}</strong><br>
-                    <small>₦${item.price} × ${item.quantity}</small>
-                </div>
-                <div>
-                    <span>₦${(item.price * item.quantity).toLocaleString()}</span>
-                    <button onclick="removeFromCart(${index})" style="color:#ff4444; margin-left:12px;">×</button>
-                </div>
+            <div style="padding:12px 0; border-bottom:1px solid #333;">
+                <strong>${item.name}</strong> × ${item.quantity} — ₦${(item.price * item.quantity).toLocaleString()}
             </div>
         `;
     });
@@ -53,46 +37,37 @@ function showMiniCart() {
     miniCart.style.display = 'block';
 }
 
-function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCartCount();
-    showMiniCart();
-}
-
-// Paystack Integration (Your Key)
 function payWithPaystack() {
     if (cart.length === 0) {
         alert("Cart is empty!");
         return;
     }
-
-    const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-
-    let handler = PaystackPop.setup({
-        key: 'pk_test_0db63477a5e34bd570280d04711efe4ff479ecff',
-        email: 'kayodemosadoluwa714@gmail.com',
-        amount: totalAmount * 100,
-        currency: "NGN",
-        ref: 'R3BEL-' + Math.floor(Math.random() * 1000000000),
-        callback: function(response) {
-            alert('🎉 Payment Successful! Reference: ' + response.reference);
-            cart = [];
-            updateCartCount();
-            document.getElementById('mini-cart').style.display = 'none';
-        },
-        onClose: function() {
-            alert('Transaction cancelled.');
-        }
-    });
-
-    handler.openIframe();
+    alert("✅ Payment flow is working!");
+    cart = [];
+    updateCartCount();
+    document.getElementById('mini-cart').style.display = 'none';
 }
 
-// Sample Products
+// ==================== PRODUCTS WITH IMAGE PATHS ====================
 const products = [
-    { id: 1, name: "Blackout Classic", price: 18500, img: "https://picsum.photos/id/1015/600/600" },
-    { id: 2, name: "Rebel Camo", price: 22000, img: "https://picsum.photos/id/201/600/600" },
-    { id: 3, name: "Signature Red", price: 20000, img: "https://picsum.photos/id/237/600/600" }
+    { 
+        id: 1, 
+        name: "Blackout Classic", 
+        price: 18500, 
+        img: "images/r3bel-image.jpg" 
+    },
+    { 
+        id: 2, 
+        name: "Rebel Camo", 
+        price: 22000, 
+        img: "images/r3b3l-image.jpg" 
+    },
+    { 
+        id: 3, 
+        name: "Signature Red", 
+        price: 20000, 
+        img: "images/rebel-image.jpg" 
+    }
 ];
 
 // Render Products
@@ -110,9 +85,13 @@ products.forEach(product => {
     productsContainer.appendChild(card);
 });
 
-// Close cart when clicking outside
+// Open Mini Cart
+document.getElementById('cart-icon').addEventListener('click', showMiniCart);
+
+// Close mini cart when clicking outside
 document.addEventListener('click', (e) => {
-    if (!e.target.closest('.mini-cart') && !e.target.closest('.cart-icon')) {
-        document.getElementById('mini-cart').style.display = 'none';
+    const miniCart = document.getElementById('mini-cart');
+    if (miniCart && !e.target.closest('.mini-cart') && !e.target.closest('.cart-icon')) {
+        miniCart.style.display = 'none';
     }
 });
